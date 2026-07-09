@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bitly — instruction booklet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <section class="slide slide--cover" aria-label="Cover">
+        <p class="eyebrow">instruction booklet</p>
+        <h1>bitly</h1>
+        <p class="tagline">a tamagotchi that lives in your terminal</p>
+
+        <div class="snail" role="img" aria-label="bitly the snail, wiggling happily">
+            <pre class="snail__frame" aria-hidden="true">  @~@
+ (^ᵕ^)
+ c(_))
+  ~~~~</pre>
+            <pre class="snail__frame" aria-hidden="true">  @~@
+ (^‿^)
+c(_))
+ ~~~~</pre>
+            <pre class="snail__frame" aria-hidden="true"> @~@
+(^ᵕ^)
+c(_))
+~~~~~</pre>
+            <pre class="snail__frame" aria-hidden="true">  @~@
+ (^‿^)
+ c(_))
+  ~~~~</pre>
+            <pre class="snail__frame" aria-hidden="true">   @~@
+  (^ᵕ^)
+  c(_))
+   ~~~</pre>
+            <pre class="snail__frame" aria-hidden="true">  @~@
+ (^‿^)
+ c(_))
+ ~~~~~</pre>
+        </div>
+    </section>
+
+    <section class="slide slide--spread" aria-label="Slide 2">
+        <p class="running-head">bitly_</p>
+
+        <div class="spread">
+            <aside class="stack">
+                <figure class="logo">
+                    <img src="media/Go.svg" alt="The Go gopher">
+                    <figcaption>Go</figcaption>
+                </figure>
+                <figure class="logo">
+                    <img src="media/bubbletea.png" alt="The Bubble Tea boba cup">
+                    <figcaption>Bubble Tea</figcaption>
+                </figure>
+                <figure class="logo">
+                    <img src="media/lipgloss.png" alt="The Lipgloss logo">
+                    <figcaption>Lipgloss</figcaption>
+                </figure>
+            </aside>
+
+            <div class="spread__body">
+                <p class="section-number">00</p>
+                <h2>Meet bitly</h2>
+
+                <p>bitly is a snail tamagotchi.</p>
+                <p>I made bitly as a way to motivate myself to be &ldquo;productive.&rdquo;</p>
+                <p>Built with Go, using the Bubble Tea framework and Lipgloss.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide" aria-label="Slide 3">
+        <p class="running-head">bitly_</p>
+
+        <p class="section-number">01</p>
+        <h2><span class="how-to">How to:</span> keep bitly alive</h2>
+
+        <ul>
+            <li>
+                <strong>Feed bitly</strong> — bitly is fed with <code>git commit</code>.
+                Every commit gets logged and bitly eats it. Hunger goes up.
+            </li>
+            <li>
+                <strong>Cheer bitly up</strong> — type a gratitude, press enter,
+                and happiness goes up!
+            </li>
+            <li>
+                <strong>Neglect bitly</strong> — bitly gets sad and hungry.
+            </li>
+            <li>
+                <strong>Neglect bitly too long</strong> — bitly dies if it isn't fed
+                by a commit for 3 days straight.
+            </li>
+        </ul>
+    </section>
+
+    <section class="slide" aria-label="Slide 4">
+        <p class="running-head">bitly_</p>
+
+        <p class="section-number">02</p>
+        <h2>Demo!!</h2>
+        <!-- TODO: demo video or screenshot goes here -->
+    </section>
+
+    <section class="slide slide--faq" aria-label="Slide 5">
+        <p class="running-head">bitly_</p>
+
+        <p class="section-number">03</p>
+        <h2>Frequently asked questions</h2>
+        <p class="subtitle">(things I had to look up repeatedly...)</p>
+
+        <details class="faq">
+            <summary>What's a git hook? Should I use a git hook for this project?</summary>
+            <div class="faq__body">
+              <ul class="plain">
+                  <li>
+                    A git hook is a script git runs automatically around events like
+                    commit or push. I wanted <code>post-commit</code>, which runs right
+                    after a commit. The plan was to feed bitly on every commit, from
+                    any folder.
+                  </li>
+                  <li>
+                      Going global with <code>core.hooksPath</code> would have overridden
+                      every other repo's hooks => too invasive.
+                  </li>
+                  <li>
+                      So I wrapped git instead: <code>bitly commit</code> passes through to
+                      git, then feeds bitly. 
+                  </li>
+
+              </ul>
+                
+            </div>
+        </details>
+
+        <details class="faq">
+            <summary>How do you handle errors in Go idiomatically?</summary>
+            <div class="faq__body">
+                <ul class="plain">
+                    <li>
+                        Go has no exceptions. A function that can fail just returns an
+                        error as a value, and you check it inline with
+                        <code>if err != nil</code>.
+                    </li>
+                    <li>Don't swallow errors with <code>_</code> Ex: <code>res, _ := getResultOrFail()</code> .</li>
+                    <li>
+                        Still don't know Go errors well enough to talk about them properly.
+                    </li>
+                </ul>
+            </div>
+        </details>
+
+        <p class="faq__more">and many more questions that I'm too ashamed to put up here&hellip;</p>
+    </section>
+
+</body>
+</html>

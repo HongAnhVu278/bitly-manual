@@ -1,0 +1,471 @@
+/* reset */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --ink: #14140f;
+    --amber: #f5a623;
+    --amber-deep: #d98a0b;
+    --muted: #55554e;
+    --paper: #fffdf8;
+    --desk: #e8e5dd;
+
+    --frame-inset: 1.75rem;
+    --frame-radius: 22px;
+}
+
+/* page — one slide per viewport, snap on scroll */
+html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+
+    /* lets height:auto animate, so the FAQ answers can slide open */
+    interpolate-size: allow-keywords;
+}
+
+body {
+    font-family: 'Poppins', system-ui, sans-serif;
+    line-height: 1.5;
+    color: var(--ink);
+    background: var(--desk);
+    min-height: 100dvh;
+    counter-reset: slide -1;
+}
+
+/* slide layout */
+.slide {
+    position: relative;
+    z-index: 0;
+    counter-increment: slide;
+
+    height: 100dvh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding: 5.5rem;
+    overflow: hidden;
+}
+
+/* the booklet page: warm paper, thin black rule, lifted off the desk */
+.slide::before {
+    content: "";
+    position: absolute;
+    inset: var(--frame-inset);
+    z-index: -1;
+
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: var(--frame-radius);
+    box-shadow: 0 18px 40px -24px rgba(20, 20, 15, 0.45);
+}
+
+/* folio, bottom right inside the frame */
+.slide::after {
+    content: counter(slide, decimal-leading-zero);
+    position: absolute;
+    right: calc(var(--frame-inset) + 2.5rem);
+    bottom: calc(var(--frame-inset) + 1.75rem);
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    opacity: 0.45;
+}
+
+/* running head, top left inside the frame */
+.running-head {
+    position: absolute;
+    left: calc(var(--frame-inset) + 2.5rem);
+    top: calc(var(--frame-inset) + 1.75rem);
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: lowercase;
+    color: var(--muted);
+    opacity: 0.45;
+}
+
+/* ---------- cover ---------- */
+.slide--cover {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* the cover is printed on amber stock */
+.slide--cover::before {
+    background: var(--amber);
+    box-shadow: 0 18px 40px -24px rgba(20, 20, 15, 0.6);
+}
+
+/* no folio on the cover */
+.slide--cover::after {
+    content: none;
+}
+
+.eyebrow {
+    font-size: clamp(0.4rem, 0.6vw, 0.5rem);
+    font-weight: 400;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--ink);
+    opacity: 0.7;
+    margin-bottom: 1rem;
+}
+
+.tagline {
+    font-size: clamp(1rem, 1.5vw, 1.35rem);
+    color: var(--ink);
+    opacity: 0.75;
+    margin-top: 0.75rem;
+}
+
+/* ---------- the snail flipbook ---------- */
+.snail {
+    display: grid;
+    margin-top: 3rem;
+}
+
+.snail__frame {
+    /* every frame stacks in the same cell, so the box is as tall as the tallest */
+    grid-area: 1 / 1;
+
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: clamp(1.4rem, 2.4vw, 2.2rem);
+    line-height: 1.2;
+    text-align: left;
+    color: var(--ink);
+
+    opacity: 0;
+    animation: snail-cycle 1.2s steps(1, end) infinite;
+}
+
+/* each frame lights up for one sixth of the loop, staggered by delay */
+.snail__frame:nth-child(1) { animation-delay: 0s; }
+.snail__frame:nth-child(2) { animation-delay: 0.2s; }
+.snail__frame:nth-child(3) { animation-delay: 0.4s; }
+.snail__frame:nth-child(4) { animation-delay: 0.6s; }
+.snail__frame:nth-child(5) { animation-delay: 0.8s; }
+.snail__frame:nth-child(6) { animation-delay: 1.0s; }
+
+@keyframes snail-cycle {
+    0%      { opacity: 1; }
+    16.667% { opacity: 0; }
+    100%    { opacity: 0; }
+}
+
+/* snails are slow; respect people who don't want motion */
+@media (prefers-reduced-motion: reduce) {
+    .snail__frame {
+        animation: none;
+    }
+
+    .snail__frame:nth-child(1) {
+        opacity: 1;
+    }
+}
+
+/* ---------- two-column spread: logos left, text right ---------- */
+.spread {
+    display: grid;
+    grid-template-columns: minmax(120px, 18%) 1fr;
+    gap: 4.5rem;
+    align-items: center;
+    width: 100%;
+}
+
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo img {
+    width: 100%;
+    max-width: 118px;
+    height: 82px;
+    object-fit: contain;
+}
+
+.logo figcaption {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    opacity: 0.6;
+}
+
+/* "Meet bitly" is set in the booklet's amber */
+.slide--spread h2 {
+    color: var(--amber-deep);
+}
+
+/* "How to:" in amber, the rest of the heading in ink */
+.how-to {
+    color: var(--amber-deep);
+}
+
+/* ---------- type ---------- */
+.slide h1 {
+    font-size: clamp(3.5rem, 9vw, 7rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.slide h2 {
+    align-self: stretch;
+
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+
+    padding-bottom: 1.5rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 2px solid var(--ink);
+}
+
+.slide p,
+.slide li {
+    font-size: clamp(1rem, 1.5vw, 1.35rem);
+    max-width: 62ch;
+    color: var(--muted);
+}
+
+.slide p + p {
+    margin-top: 1rem;
+}
+
+.slide strong {
+    font-weight: 600;
+    color: var(--ink);
+}
+
+/* the 00 / 01 / 02 section markers — amber eyebrow above the title */
+.slide .section-number {
+    font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--amber-deep);
+    margin-bottom: 0.75rem;
+}
+
+.subtitle {
+    margin-top: -1.75rem;
+    margin-bottom: 2.5rem;
+    font-style: italic;
+}
+
+/* steps — amber numbered circles */
+.slide ul {
+    list-style: none;
+    counter-reset: step;
+}
+
+.slide li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 3.5rem;
+}
+
+.slide li + li {
+    margin-top: 1.75rem;
+}
+
+.slide li::before {
+    content: counter(step);
+
+    position: absolute;
+    left: 0;
+    top: -0.05em;
+
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--amber);
+
+    display: grid;
+    place-items: center;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--paper);
+}
+
+/* ---------- FAQ accordion ---------- */
+
+/* answers change height, so this page starts at the top and stays compact
+   enough that both can be open at once without leaving the page */
+.slide--faq {
+    justify-content: flex-start;
+    padding-top: 5.5rem;
+}
+
+.slide--faq h2 {
+    padding-bottom: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.slide--faq .subtitle {
+    margin-top: 0;
+    margin-bottom: 1.25rem;
+}
+
+.faq {
+    width: 100%;
+    border-bottom: 1px solid rgba(20, 20, 15, 0.15);
+}
+
+.faq summary {
+    /* kill the default triangle */
+    list-style: none;
+    cursor: pointer;
+
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+
+    padding: 1rem 0;
+    font-size: clamp(0.95rem, 1.25vw, 1.1rem);
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.faq summary::-webkit-details-marker {
+    display: none;
+}
+
+/* our own +/- marker, in amber */
+.faq summary::before {
+    content: "+";
+    flex: none;
+    width: 1.5rem;
+    font-size: 1.4em;
+    line-height: 1;
+    color: var(--amber-deep);
+    transition: transform 0.25s ease;
+}
+
+.faq[open] summary::before {
+    content: "−";
+}
+
+.faq summary:hover {
+    color: var(--amber-deep);
+}
+
+.faq__body {
+    padding: 0 0 1.25rem 2.5rem;
+}
+
+.slide .faq__body p,
+.slide .faq__body li {
+    max-width: 74ch;
+    font-size: clamp(0.9rem, 1.1vw, 1.05rem);
+}
+
+.faq__body p + p {
+    margin-top: 0.85rem;
+}
+
+/* plain bullets inside an answer — no amber counter circles */
+.slide .faq__body ul.plain {
+    list-style: disc;
+    padding-left: 1.25rem;
+}
+
+.slide .faq__body ul.plain li {
+    padding-left: 0;
+    margin-top: 0;
+}
+
+.slide .faq__body ul.plain li + li {
+    margin-top: 0.85rem;
+}
+
+.slide .faq__body ul.plain li::before {
+    content: none;
+}
+
+/* the sheepish footnote, under the last rule */
+.slide .faq__more {
+    margin-top: 1.25rem;
+    font-size: clamp(0.85rem, 1vw, 0.95rem);
+    font-style: italic;
+    color: var(--muted);
+    opacity: 0.6;
+}
+
+/* slide the answer open/closed */
+.faq::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+}
+
+.faq[open]::details-content {
+    block-size: auto;
+}
+
+/* highlighter pen */
+mark {
+    background: var(--amber);
+    color: var(--ink);
+    font-weight: 600;
+    padding: 0.05em 0.25em;
+    border-radius: 3px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+code {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 0.9em;
+    color: var(--ink);
+    background: #fdf1dc;
+    border: 1px solid #f3ddb0;
+    border-radius: 4px;
+    padding: 0.1em 0.4em;
+}
+
+/* tighten the frame on small screens */
+@media (max-width: 640px) {
+    :root {
+        --frame-inset: 0.75rem;
+        --frame-radius: 14px;
+    }
+
+    .slide {
+        padding: 2.5rem;
+    }
+
+    .running-head {
+        left: calc(var(--frame-inset) + 1.25rem);
+        top: calc(var(--frame-inset) + 1rem);
+    }
+
+    .slide::after {
+        right: calc(var(--frame-inset) + 1.25rem);
+        bottom: calc(var(--frame-inset) + 1rem);
+    }
+}
