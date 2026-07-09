@@ -214,8 +214,10 @@ body {
     opacity: 0.6;
 }
 
-/* "Meet bitly" is set in the booklet's amber */
-.slide--spread h2 {
+/* section titles are set in the booklet's amber */
+.slide--spread h2,
+.slide--demo h2,
+.slide--faq h2 {
     color: var(--amber-deep);
 }
 
@@ -310,6 +312,56 @@ body {
     font-size: 0.95rem;
     font-weight: 600;
     color: var(--paper);
+}
+
+/* ---------- demo ---------- */
+.slide--demo {
+    justify-content: flex-start;
+    padding-top: 5.5rem;
+}
+
+.slide--demo h2 {
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* a demo page with no heading — the video carries it, so centre the page */
+.slide--demo-cont {
+    justify-content: center;
+    padding-top: 5.5rem;
+}
+
+.slide--demo-cont .demo-video {
+    max-height: 66vh;
+}
+
+.demo {
+    width: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.demo-video {
+    width: 100%;
+    max-height: 58vh;
+    object-fit: contain;
+    object-position: left center;
+
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    background: var(--ink);
+}
+
+.demo figcaption,
+.slide .demo-lede {
+    max-width: 74ch;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--muted);
+    opacity: 0.7;
 }
 
 /* ---------- FAQ accordion ---------- */

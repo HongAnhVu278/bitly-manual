@@ -99,15 +99,50 @@ c(_))
         </ul>
     </section>
 
-    <section class="slide" aria-label="Slide 4">
+    <section class="slide slide--demo" aria-label="Slide 4">
         <p class="running-head">bitly_</p>
 
         <p class="section-number">02</p>
         <h2>Demo!!</h2>
-        <!-- TODO: demo video or screenshot goes here -->
+
+        <figure class="demo">
+            <video
+                class="demo-video"
+                src="media/feed.mp4"
+                data-speed="1.5"
+                controls muted playsinline preload="metadata"></video>
+            <figcaption>feeding bitly with a commit.</figcaption>
+        </figure>
     </section>
 
-    <section class="slide slide--faq" aria-label="Slide 5">
+    <section class="slide slide--demo slide--demo-cont" aria-label="Slide 5">
+        <p class="running-head">bitly_</p>
+
+        <figure class="demo">
+            <video
+                class="demo-video"
+                src="media/cheer.mov"
+                data-speed="1.25"
+                controls muted playsinline preload="metadata"></video>
+            <figcaption>cheering bitly up with a gratitude.</figcaption>
+        </figure>
+    </section>
+
+    <section class="slide slide--demo slide--demo-cont" aria-label="Slide 6">
+        <p class="running-head">bitly_</p>
+
+        <figure class="demo">
+            <p class="demo-lede">
+                bitly can speak too! it'll echo back whatever you say to them!
+            </p>
+            <video
+                class="demo-video"
+                src="media/speak.mov"
+                controls muted playsinline preload="metadata"></video>
+        </figure>
+    </section>
+
+    <section class="slide slide--faq" aria-label="Slide 6">
         <p class="running-head">bitly_</p>
 
         <p class="section-number">03</p>
@@ -157,6 +192,18 @@ c(_))
 
         <p class="faq__more">and many more questions that I'm too ashamed to put up here&hellip;</p>
     </section>
+
+    <script>
+        // playbackRate has no HTML attribute, and browsers reset it on load
+        document.querySelectorAll('video[data-speed]').forEach((video) => {
+            const speed = parseFloat(video.dataset.speed);
+            const apply = () => { video.playbackRate = speed; };
+
+            apply();
+            video.addEventListener('loadedmetadata', apply);
+            video.addEventListener('play', apply);
+        });
+    </script>
 
 </body>
 </html>
